@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ExplorerGate - Smart Travel Dashboard dengan Vanilla JS & Async Programming" />
+    <meta name="author" content="Guntur Lailam Yuro" />
+    <title>ExplorerGate | Smart Travel Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <!-- Font Awesome untuk icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Background Image Container (akan diisi dinamis dari Unplash) -->
+    <div id="bg-container" class="background-container"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Header Section -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-globe-americas"></i>
+          <h1>ExplorerGate</h1>
+        </div>
+        <p class="tagline">Discover Your Next Adventure</p>
+      </header>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              id="cityInput"
+              class="search-input"
+              placeholder="Cari kota destinasi Anda..."
+              autocomplete="off" />
+            <button id="searchBtn" class="search-btn">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+          <p class="search-hint">Tekan Enter atau klik tombol untuk mencari</p>
+        </div>
+      </section>
+
+      <!-- Wheater Dashboard (akan muncul setelah search) -->
+      <section id="weatherDashboard" class="weather-dashboard hidden">
+        <!-- Loading Skeleton -->
+        <div id="loadingSkeleton" class="loading-skeleton">
+          <div class="skeleton-card">
+            <div class="skeleton-header">
+              <div class="skeleton-line skeleton-title"></div>
+              <div class="skeleton-line skeleton-subtitle"></div>
+            </div>
+            <div class="skeleton-body">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-line skeleton-temp"></div>
+              <div class="skeleton-line skeleton-desc"></div>
+            </div>
+            <div class="skeleton-footer">
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Content -->
+        <div id="weatherContent" class="weather-content hidden">
+          <!-- Location & Date -->
+          <div class="weather-header">
+            <div class="location-info">
+              <h2 id="cityName" class="city-name">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>-</span>
+              </h2>
+              <p id="countryName" class="country-name">-</p>
+            </div>
+            <div class="date-info">
+              <p id="currentDate" class="current-date">-</p>
+              <p id="currentTime" class="current-time">-</p>
+            </div>
+          </div>
+
+          <!-- Main Weather Info -->
+          <div class="weather-main">
+            <div class="temperature-section">
+              <div class="temp-icon">
+                <i id="weatherIcon" class="fas fa-cloud"></i>
+              </div>
+              <div class="temp-value">
+                <h1 id="temperature" class="temperature">-°C</h1>
+                <p id="weatherDescription" class="weather-desc">-</p>
+              </div>
+            </div>
+
+            <!-- Feels Like & Temp Range -->
+            <div class="temp-details">
+              <div class="temp-detail-item">
+                <i class="fas fa-thermometer-half"></i>
+                <div>
+                  <span class="detail-label">Terasa Seperti</span>
+                  <span id="feelsLike" class="detail-value"></span>
+                </div>
+              </div>
+              <div class="temp-detail-item">
+                <i class="fas fa-temperature-high"></i>
+                <div>
+                  <span class="detail-label">Max</span>
+                  <span id="tempMax" class="detail-value">-°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weather Details Grid -->
+          <div class="weather-details-grid">
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-wind"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Kecepatan Angin</p>
+                <p id="windSpeed" class="detail-data">- m/s</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-tint"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Kelembaban</p>
+                <p id="humidity" class="detail-data">-%</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-gauge-high"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Tekanan Udara</p>
+                <p id="pressure" class="detail-data">- hPa</p>
+              </div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-eye"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Jarak Pandang</p>
+                <p id="visibility" class="detail-data">- km</p>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-sun"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Matahari Terbit</p>
+                <p id="sunrise" class="detail-data">-</p>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <div class="detail-icon">
+                <i class="fas fa-moon"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-title">Matahari Terbenam</p>
+                <p id="sunset" class="detail-data">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo Credit (Untuk Unsplash) -->
+          <div id="photoCredit" class="photo-credit hidden">
+            <p>
+              Photo by
+              <a href="#" id="photographerLink" target="_blank" rel="noopener"
+                >-</a
+              >
+              on
+              <a href="https://unsplash.com" target="_blank" rel="noopener"
+                >Unsplash</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search History -->
+      <section id="historySection" class="history-section hidden">
+        <h3 class="history-title">
+          <i class="fas fa-history"></i>
+          Pencarian Terakhir
+        </h3>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- Error Message -->
+      <div id="errorMessage" class="error-message hidden">
+        <div class="error-content">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p id="errorText">Terjadi Kesalahan</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          Built with ❤️ using <strong>Vanilla JS</strong> &
+          <strong>Async/Await</strong>
+        </p>
+        <p class="api-credit">Powered by OpenWeatherMap & Unsplash API</p>
+      </footer>
+    </div>
+
+    <!-- JavaScript Modules (ES6) -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
